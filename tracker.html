@@ -481,6 +481,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 <tbody id="ragTableBody"><tr><td colspan="13" style="text-align:center;color:var(--ts);padding:32px">No organisations yet.</td></tr></tbody>
 </table>
 </div>
+<div id="ragHoursNote" style="font-size:12px;color:var(--ts);line-height:1.6;margin:10px 4px 0"></div>
 <div class="rag-last-updated" id="ragLastUpdated"></div>
 </div>
 </div>
@@ -904,6 +905,7 @@ var NIGEL_REALLOCATED={'waymaker':12,'connections':8.5,'pace':5}; // approved by
 var FLEXI_AGREED=['waymaker','pace','siel','codema','connections','community-roots','psycare','leave-no-trace'];
 var FLEXI_APPROVED={'waymaker':'4 Nov 2026','pace':'4 Nov 2026','siel':'11 Nov 2026','codema':'18 Nov 2026','connections':'9 Oct 2026','community-roots':'9 Nov 2026','psycare':'6 Nov 2026','leave-no-trace':'20 Oct 2026'};
 var NIGEL_APPROVED='3 Nov 2026';
+var NIGEL_NAMES={'waymaker':'WayMaker','connections':'Connections Arts','pace':'PACE'};
 // Nigel's hours at Connections Arts were for Fiona's ACT video work only.
 var NIGEL_ONLY_BY={'connections':'Fiona'};
 // Flexi budget (90 hrs): incredABLE's 9 went on leadership coaching (5 Oct 2026, shown
@@ -961,7 +963,11 @@ function hoursCellHtml(hs){
   var row=function(lbl,val,st){st=st?' style="'+st+'"':'';return '<tr><td class="hb-l"'+st+'>'+lbl+'</td><td class="hb-v"'+st+'>'+val+'</td></tr>';};
   var red='color:#b23c17;font-weight:700';
   var h='<div class="hb-top">'+_h(hs.total)+' hrs</div><table class="hb">';
-  if(hs.exited)return h+row('Used',_h(hs.total)+' / '+MENTORING_BASE)+row('Reallocated',_h(hs.released))+'</table>';
+  if(hs.exited){
+    h+=row('Used',_h(hs.total)+' / '+MENTORING_BASE)+row('Reallocated*',_h(hs.released),'font-weight:700;color:var(--navy)');
+    for(var rk in NIGEL_REALLOCATED)h+=row('&nbsp;&middot; '+(NIGEL_NAMES[rk]||rk),_h(NIGEL_REALLOCATED[rk]));
+    return h+'</table>';
+  }
   h+=row('Baseline',_h(Math.min(hs.total,MENTORING_BASE))+' / '+MENTORING_BASE,hs.total<MENTORING_BASE?'color:#ed6c02':'');
   var extraLbl=hs.flexiAgreed?(_extraLabel(hs)==='over and above flexi'?'Over flexi':'Extra mentoring'):'Over 35';
   if(hs.showBy&&hs.byHrs>0){
@@ -970,11 +976,11 @@ function hoursCellHtml(hs){
     var otherExtra=Math.round((hs.extra-hs.byExtra)*100)/100;
     if(otherExtra>0)h+=row(extraLbl+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(otherExtra),red);
     h+=row(hs.showBy+"'s hrs",_h(hs.byHrs),'color:var(--navy);font-weight:700');
-    if(hs.nigel>0)h+=row("&nbsp;&middot; Nigel's",_h(hs.nigel));
+    if(hs.nigel>0)h+=row("&nbsp;&middot; Nigel's*",_h(hs.nigel));
     if(hs.byExtra>0)h+=row('&nbsp;&middot; '+extraLbl,_h(hs.byExtra),red);
     return h+'</table>';
   }
-  if(hs.nigel>0)h+=row("Nigel's",_h(hs.nigel));
+  if(hs.nigel>0)h+=row("Nigel's*",_h(hs.nigel));
   if(hs.flexiAgreed)h+=row('Flexi',_h(hs.flexi)+' / '+FLEXI_POOL,hs.flexiLeft<=0?'color:#2e7d32':(hs.flexiLeft<=2&&hs.flexi>0?'color:#ed6c02':''));
   if(hs.extra>0)h+=row(extraLbl,_h(hs.extra),red);
   return h+'</table>';
@@ -1245,6 +1251,9 @@ function ragBadge(p){
 function renderRagReport(){
   renderRagBanner();
   var tbody=document.getElementById('ragTableBody');
+  var hrsNote=document.getElementById('ragHoursNote');
+  if(hrsNote){var parts=[];for(var nk in NIGEL_REALLOCATED)parts.push((NIGEL_NAMES[nk]||nk)+' '+_h(NIGEL_REALLOCATED[nk])+(nk==='connections'?' (Fiona\'s ACT video work)':''));
+    hrsNote.innerHTML='<b>* Nigel\'s hours:</b> incredABLE left SELECT having used 9.5 of its 35 mentoring hours. The 25.5 unused hours were reallocated, approved in writing by Steven Egan (ITI) on '+NIGEL_APPROVED+': '+parts.join(', ')+'. They are counted in those enterprises\' mentoring, not lost, and are on top of their own 35.';}
   var data=loadData();
   var orgs=data.orgs||[];
   if(!orgs.length){
@@ -1372,7 +1381,7 @@ function renderRagReport(){
   rows+='<td style="padding-right:18px"><div class="hb-top" style="color:var(--navy)">'+_h(totAll)+' hrs</div><table class="hb">'
     +'<tr><td class="hb-l" style="font-weight:700;color:'+(totMent>=mentTarget?'#2e7d32':'#ed6c02')+'">Mentoring</td><td class="hb-v" style="font-weight:700;color:'+(totMent>=mentTarget?'#2e7d32':'#ed6c02')+'">'+_h(totMent)+' / '+mentTarget+'</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; baseline</td><td class="hb-v">'+_h(totBase)+'</td></tr>'
-    +'<tr><td class="hb-l">&nbsp;&middot; Nigel\'s</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
+    +'<tr><td class="hb-l">&nbsp;&middot; Nigel\'s*</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
     +(totExtra>0?'<tr><td class="hb-l">&nbsp;&middot; over / extra</td><td class="hb-v">'+_h(totExtra)+'</td></tr>':'')
     +'<tr><td class="hb-l" style="font-weight:700">Flexi mentoring</td><td class="hb-v" style="font-weight:700">'+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; '+totFlexiOrgs+' enterprises</td><td class="hb-v"></td></tr>'
@@ -1418,6 +1427,8 @@ function renderRagReport(){
     attEl.innerHTML=attHtml;
   }
   if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">mentoring '+_h(totBase+totNigel+totExtra)+' / '+(orgs.length*35)+' &middot; flexi mentoring '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' ('+totFlexiOrgs+' enterprises; incredABLE\'s 9 used on coaching; YouthLink not requested)</div>';
+  if(hrsNote){var mentDone=Math.round((totBase+totNigel+totExtra)*100)/100,mentTgt=orgs.length*MENTORING_BASE;
+    hrsNote.innerHTML='<div style="font-size:13px;color:var(--navy);margin-bottom:4px"><b>Delivered so far: '+_h(ragTotMent)+' hours of one-to-one support.</b> Mentoring '+_h(mentDone)+' hours against the '+mentTgt+' contracted ('+Math.round(mentDone/mentTgt*100)+'%), plus '+_h(totFlexi)+' flexi mentoring hours. '+_h(totExtra)+' hours were given over and above each enterprise\'s allocation.</div>'+hrsNote.innerHTML;}
   if(coachEl)coachEl.textContent=parseFloat(ragTotCoach.toFixed(1))+' / '+(orgs.length*12);
   document.getElementById('ragLastUpdated').textContent='Last updated: '+new Date().toLocaleString('en-IE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
