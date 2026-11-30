@@ -473,7 +473,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 <thead><tr>
 <th>Enterprise</th><th>Current Stage</th>
 <th class="rag-right">Sessions</th><th class="rag-right">Consult Hrs</th><th class="rag-right">Coach Hrs</th>
-<th>Plan</th><th>Built for them</th>
+<th>Commercial Plan</th><th>Built for them</th>
 <th>Progress &amp; RAG</th>
 </tr></thead>
 <tbody id="ragTableBody"><tr><td colspan="8" style="text-align:center;color:var(--ts);padding:32px">No organisations yet.</td></tr></tbody>
@@ -1267,13 +1267,13 @@ function planCellHtml(org){
   if(hoursSplit(org).exited)return '<span style="color:var(--tt)">-</span>';
   var cp=org.commercialPlan||{},st=cp.status||'';
   var col=st==='Board adopted'?'#2e7d32':st==='Issued to CEO'?'#0f6cbd':st==='Draft'?'#ed6c02':'var(--ts)';
-  var h='<div style="font-weight:700;font-size:12px;color:'+col+'">'+esc(st||'Not yet drafted')+'</div>';
+  var h=st?'<div style="font-weight:700;font-size:12px;color:'+col+'">'+esc(st)+'</div>':'';
   var files=cp.files||[];
   files.forEach(function(f,i){
     h+='<div><a href="'+esc(f.url||'#').replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" title="'+esc(f.filename||'').replace(/"/g,'&quot;')+'">&#128196; Open plan'+(files.length>1?' '+(i+1):'')+'</a></div>';
   });
   if(!files.length&&cp.hasDraft)h+='<div style="color:var(--ts)">Draft attached</div>';
-  if(!files.length&&!cp.hasDraft&&st)h+='<div style="color:var(--ts)">File not attached yet</div>';
+  if(!files.length&&!cp.hasDraft)h+='<div style="color:var(--ts)">File to be attached</div>';
   return h;
 }
 function renderRagReport(){
