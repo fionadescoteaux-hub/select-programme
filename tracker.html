@@ -1357,16 +1357,21 @@ function renderRagReport(){
   var avgProg=progCount?Math.round(totalProg/progCount):null;
   var avgSurplus=surplusCount?(totalSurplus/surplusCount).toFixed(1):null;
   // Programme totals
-  var totalMentHrs=0,totalCoachHrs=0,totalAtt=0,totNigel=0,totFlexi=0,totAll=0,totFlexiOrgs=0;
+  var totalMentHrs=0,totalCoachHrs=0,totalAtt=0,totNigel=0,totFlexi=0,totAll=0,totFlexiOrgs=0,totBase=0,totExtra=0;
   orgs.forEach(function(o){
-    var hsT=hoursSplit(o);totalMentHrs+=hsT.ment;totNigel+=hsT.nigel;totFlexi+=hsT.flexi;totAll+=hsT.total;if(hsT.flexiAgreed)totFlexiOrgs++;
+    var hsT=hoursSplit(o);totalMentHrs+=hsT.ment;totNigel+=hsT.nigel;totFlexi+=hsT.flexi;totAll+=hsT.total;totBase+=Math.min(hsT.total,MENTORING_BASE);totExtra+=hsT.extra;if(hsT.flexiAgreed)totFlexiOrgs++;
     if(o.coaching)o.coaching.forEach(function(c){totalCoachHrs+=parseFloat(c.hours||0);});
     if(o.attendance)o.attendance.forEach(function(a){if(a.attended)totalAtt++;});
   });
   rows+='<tr class="rag-summary-row">';
   rows+='<td colspan="4"><strong>Programme Totals ('+orgs.length+' orgs)</strong></td>';
   rows+='<td class="rag-right"><strong>'+totalAtt+' / '+(orgs.length*8)+'</strong></td>';
-  rows+='<td class="rag-right"><strong>'+_h(totalMentHrs)+' / '+(orgs.length*35)+'</strong><div class="hrs-sub">incl. '+_h(totNigel)+' Nigel\'s hrs</div><div class="hrs-sub">Flexi '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' ('+totFlexiOrgs+' agreed)</div><div class="hrs-sub" style="font-weight:700;color:var(--navy)">Total '+_h(totAll)+'</div></td>';
+  rows+='<td style="padding-right:18px"><div class="hb-top" style="color:var(--navy)">'+_h(totAll)+' hrs</div><table class="hb">'
+    +'<tr><td class="hb-l">Baseline</td><td class="hb-v">'+_h(totBase)+' / '+(orgs.length*MENTORING_BASE)+'</td></tr>'
+    +'<tr><td class="hb-l">Nigel\'s</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
+    +'<tr><td class="hb-l">Flexi ('+totFlexiOrgs+' agreed)</td><td class="hb-v">'+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</td></tr>'
+    +(totExtra>0?'<tr><td class="hb-l" style="color:#b23c17;font-weight:700">Over / extra</td><td class="hb-v" style="color:#b23c17;font-weight:700">'+_h(totExtra)+'</td></tr>':'')
+    +'</table></td>';
   rows+='<td class="rag-right"><strong>'+parseFloat(totalCoachHrs.toFixed(1))+' / '+(orgs.length*12)+'</strong></td>';
   rows+='<td></td>';
   rows+='<td class="rag-right"><strong>'+(avgProg!==null?(avgProg>0?'+':'')+avgProg+'% avg':'-')+'</strong></td>';
@@ -1405,7 +1410,7 @@ function renderRagReport(){
     }
     attEl.innerHTML=attHtml;
   }
-  if(mentEl)mentEl.innerHTML=_h(totalMentHrs)+' / '+(orgs.length*35)+'<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">incl. '+_h(totNigel)+' Nigel\'s &middot; flexi '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' &middot; total '+_h(ragTotMent)+'</div>';
+  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">baseline '+_h(totBase)+' / '+(orgs.length*35)+' &middot; Nigel\'s '+_h(totNigel)+' &middot; flexi '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' &middot; over '+_h(totExtra)+'</div>';
   if(coachEl)coachEl.textContent=parseFloat(ragTotCoach.toFixed(1))+' / '+(orgs.length*12);
   document.getElementById('ragLastUpdated').textContent='Last updated: '+new Date().toLocaleString('en-IE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
