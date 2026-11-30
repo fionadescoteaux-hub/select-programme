@@ -974,8 +974,8 @@ function hoursCellHtml(hs){
     var otherExtra=Math.round((hs.extra-hs.byExtra)*100)/100;
     if(otherExtra>0)h+=row(extraLbl+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(otherExtra),red);
     h+=row(hs.showBy+"'s hrs",_h(hs.byHrs),'color:var(--navy);font-weight:700');
-    if(hs.nigel>0)h+=row("&nbsp;&middot; Nigel's*",_h(hs.nigel));
-    if(hs.byExtra>0)h+=row('&nbsp;&middot; '+extraLbl,_h(hs.byExtra),red);
+    // Fiona's hours shown as one figure; Nigel's reallocated hours noted as included in it.
+    if(hs.nigel>0)h+=row("&nbsp;&middot; incl. Nigel's*",_h(hs.nigel));
     return h+'</table>';
   }
   if(hs.nigel>0)h+=row("Nigel's*",_h(hs.nigel));
