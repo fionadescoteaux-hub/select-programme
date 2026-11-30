@@ -906,6 +906,8 @@ var FLEXI_APPROVED={'waymaker':'4 Nov 2026','pace':'4 Nov 2026','siel':'11 Nov 2
 var NIGEL_APPROVED='3 Nov 2026';
 // Nigel's hours at Connections Arts were for Fiona's ACT video work only.
 var NIGEL_ONLY_BY={'connections':'Fiona'};
+// Flexi budget (90 hrs): incredABLE's 9 went on leadership coaching (5 Oct 2026, shown
+// as text in the totals); YouthLink has not requested its 9.
 // Connections Arts' flexi is Clodagh's (Miriam's request): Fiona's ACT hours
 // there draw on Nigel's hours, then count as additional mentoring, never flexi.
 var FLEXI_NOT_BY={'connections':'Fiona'};
@@ -1372,7 +1374,10 @@ function renderRagReport(){
     +'<tr><td class="hb-l">&nbsp;&middot; baseline</td><td class="hb-v">'+_h(totBase)+'</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; Nigel\'s</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
     +(totExtra>0?'<tr><td class="hb-l">&nbsp;&middot; over / extra</td><td class="hb-v">'+_h(totExtra)+'</td></tr>':'')
-    +'<tr><td class="hb-l">Flexi ('+totFlexiOrgs+' agreed)</td><td class="hb-v">'+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</td></tr>'
+    +'<tr><td class="hb-l" style="font-weight:700">Flexi mentoring</td><td class="hb-v" style="font-weight:700">'+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</td></tr>'
+    +'<tr><td class="hb-l">&nbsp;&middot; '+totFlexiOrgs+' enterprises</td><td class="hb-v"></td></tr>'
+    +'<tr><td class="hb-l">&nbsp;&middot; incredABLE</td><td class="hb-v">9 coaching</td></tr>'
+    +'<tr><td class="hb-l">&nbsp;&middot; YouthLink</td><td class="hb-v">none yet</td></tr>'
     +'</table></td>';
   rows+='<td class="rag-right"><strong>'+parseFloat(totalCoachHrs.toFixed(1))+' / '+(orgs.length*12)+'</strong></td>';
   rows+='<td></td>';
@@ -1412,7 +1417,7 @@ function renderRagReport(){
     }
     attEl.innerHTML=attHtml;
   }
-  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">mentoring '+_h(totBase+totNigel+totExtra)+' / '+(orgs.length*35)+' &middot; flexi '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</div>';
+  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">mentoring '+_h(totBase+totNigel+totExtra)+' / '+(orgs.length*35)+' &middot; flexi mentoring '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' ('+totFlexiOrgs+' enterprises; incredABLE\'s 9 used on coaching; YouthLink not requested)</div>';
   if(coachEl)coachEl.textContent=parseFloat(ragTotCoach.toFixed(1))+' / '+(orgs.length*12);
   document.getElementById('ragLastUpdated').textContent='Last updated: '+new Date().toLocaleString('en-IE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
