@@ -60,6 +60,7 @@ const F = {
   CP_STATUS: "fldW52QUlylgmDX33", // single select: Not started / Draft / Issued to CEO / Board adopted
   CP_FILE: "fld7rzzSqli3z5ONr",   // attachments
   CP_LINKS: "fldtk9zUsLA2PLdom",  // long text, one link per line
+  BUILT: "fldOWaNjqGOeEfmbD",     // long text: what was built for the enterprise, one per line, optional " | url" (read-only in the tracker)
   // ── New fields (Phase 1) ──
   NEW_TO_ITI: "fldGjr9YiJ2ufglnJ",
   FIRST_TIME_CB: "fld150A4iIyzD3gPF",
@@ -481,6 +482,7 @@ function buildOrgFromAirtable(profile, organisations, baseline, endline, smart, 
     intensity: f[F.INTENSITY] || "",
     baselineNotes: f[F.BASELINE_NOTES] || "",
     baselineReportUrl: f[F.BASELINE_REPORT_URL] || "",
+    built: f[F.BUILT] || "",
     commercialPlan: {
       status: (f[F.CP_STATUS] && typeof f[F.CP_STATUS] === "object") ? (f[F.CP_STATUS].name || "") : (f[F.CP_STATUS] || ""),
       links: f[F.CP_LINKS] || "",
