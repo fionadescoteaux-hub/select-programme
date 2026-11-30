@@ -338,25 +338,22 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 .green-card .rag-sum-num{color:#2e7d32}.amber-card .rag-sum-num{color:#ed6c02}.red-card .rag-sum-num{color:#c62828}
 .rag-sum-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;color:var(--ts)}
 .rag-table-wrap{overflow-x:auto;border-radius:var(--r2);border:1px solid var(--tb2)}
-.rag-table{width:100%;border-collapse:collapse;min-width:1792px;table-layout:fixed}
+.rag-table{width:100%;border-collapse:collapse;min-width:1200px;table-layout:fixed}
 .rag-table col.c-ent{width:170px}
-.rag-table col.c-stage{width:200px}
-.rag-table col.c-base{width:64px}
-.rag-table col.c-lock{width:78px}
-.rag-table col.c-sess{width:80px}
+.rag-table col.c-stage{width:175px}
+.rag-table col.c-sess{width:74px}
 .rag-table col.c-ment{width:150px}
-.rag-table col.c-coach{width:78px}
-.rag-table col.c-plan{width:130px}
-.rag-table col.c-built{width:250px}
+.rag-table col.c-coach{width:74px}
+.rag-table col.c-plan{width:115px}
+.rag-table col.c-built{width:auto}
 .rag-table td.c-built-td{white-space:normal;font-size:11px;line-height:1.5;color:var(--ts2);vertical-align:middle}
 .rag-table td.c-built-td a,.rag-table td.c-plan-td a{color:#008c82;text-decoration:none}
 .rag-table td.c-built-td a:hover,.rag-table td.c-plan-td a:hover{text-decoration:underline}
 .rag-table td.c-plan-td{white-space:normal;font-size:11px;line-height:1.45}
-.rag-table col.c-prog{width:130px}
-.rag-table col.c-rag{width:180px}
-.rag-table col.c-next{width:auto;min-width:280px}
+.rag-table col.c-rag{width:170px}
+.rag-table .ent-score{display:block;font-size:10.5px;color:var(--ts);margin-top:4px;font-weight:400}
 .rag-table td.c-next-td{white-space:normal;word-wrap:break-word;line-height:1.4}
-.rag-table td:nth-child(11){white-space:normal;vertical-align:top;padding-top:8px;padding-bottom:8px}
+.rag-table td.c-rag-td{white-space:normal;vertical-align:middle;padding-top:8px;padding-bottom:8px}
 .rag-table td.c-stage-td{font-size:12px;line-height:1.4;white-space:normal;word-wrap:break-word;color:var(--ts2)}
 .stage-pill{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase}
 .stage-pill.s-flow{background:#e3f2fd;color:#1565c0}
@@ -383,7 +380,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 .rag-table table.hb td.hb-v{text-align:right;font-weight:600}
 .rag-table tr:last-child td{border-bottom:none}
 .rag-table tr:hover td{background:var(--bg2)}
-.rag-org-link{color:var(--teal);cursor:pointer;font-weight:700;text-decoration:none;background:none;border:none;font-family:var(--sans);font-size:13px;padding:0}
+.rag-org-link{color:var(--teal);cursor:pointer;font-weight:700;text-decoration:none;background:none;border:none;font-family:var(--sans);font-size:13px;padding:0;text-align:left}
 .rag-org-link:hover{text-decoration:underline}
 .region-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:0.5px;padding:2px 7px;border-radius:3px;margin-left:6px;text-transform:uppercase}
 .rb-roi{background:var(--teal-light);color:var(--teal)}.rb-ni{background:var(--navy-light);color:var(--navy)}
@@ -469,19 +466,17 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 <div class="rag-table-wrap">
 <table class="rag-table">
 <colgroup>
-<col class="c-ent"><col class="c-stage"><col class="c-base"><col class="c-lock">
+<col class="c-ent"><col class="c-stage">
 <col class="c-sess"><col class="c-ment"><col class="c-coach">
-<col class="c-plan"><col class="c-built"><col class="c-prog"><col class="c-rag">
-<col class="c-next">
+<col class="c-plan"><col class="c-built"><col class="c-rag">
 </colgroup>
 <thead><tr>
-<th>Enterprise</th><th>Current Stage</th><th>Baseline</th><th>Locked</th>
+<th>Enterprise</th><th>Current Stage</th>
 <th class="rag-right">Sessions</th><th class="rag-right">Consult Hrs</th><th class="rag-right">Coach Hrs</th>
 <th>Plan</th><th>Built for them</th>
-<th class="rag-right">Progress %</th><th>RAG</th>
-<th>Next Actions / Risks</th>
+<th>Progress &amp; RAG</th>
 </tr></thead>
-<tbody id="ragTableBody"><tr><td colspan="12" style="text-align:center;color:var(--ts);padding:32px">No organisations yet.</td></tr></tbody>
+<tbody id="ragTableBody"><tr><td colspan="8" style="text-align:center;color:var(--ts);padding:32px">No organisations yet.</td></tr></tbody>
 </table>
 </div>
 <div id="ragHoursNote" style="font-size:12px;color:var(--ts);line-height:1.6;margin:10px 4px 0"></div>
@@ -1290,7 +1285,7 @@ function renderRagReport(){
   var data=loadData();
   var orgs=data.orgs||[];
   if(!orgs.length){
-    tbody.innerHTML='<tr><td colspan="13" style="text-align:center;color:var(--ts);padding:32px">No organisations yet.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--ts);padding:32px">No organisations yet.</td></tr>';
     ['ragCountGreen','ragCountAmber','ragCountRed'].forEach(function(id){document.getElementById(id).textContent='0';});
     return;
   }
@@ -1374,17 +1369,15 @@ function renderRagReport(){
     var stage=ragOrgStage(org);
     rows+='<tr>';
     rows+='<td><button class="rag-org-link" onclick="openTracker('+JSON.stringify(org.code||'').replace(/"/g,'&quot;')+')">'+esc(org.name||'')+'</button>';
-    rows+='<span class="region-badge '+(isNI?'rb-ni':'rb-roi')+'">'+esc(juris)+'</span></td>';
+    rows+='<span class="region-badge '+(isNI?'rb-ni':'rb-roi')+'">'+esc(juris)+'</span>';
+    rows+='<span class="ent-score">Baseline '+(blScore?blScore+'/5':'-')+' &middot; '+(org.baselineLocked?'<span style="color:#2e7d32;font-weight:700">locked</span>':'<span style="color:#ed6c02">pending</span>')+'</span></td>';
     rows+='<td class="c-stage-td"><span class="stage-pill '+stage.cls+'">'+esc(stage.label)+'</span><span class="stage-sub">'+esc(stage.sub)+'</span>'+ragStageFlagsHtml(stage)+'</td>';
-    rows+='<td class="rag-right" style="font-weight:600;color:var(--navy)">'+(blScore?blScore+'/5':'-')+'</td>';
-    rows+='<td style="text-align:center">'+(org.baselineLocked?'<span style="color:#2e7d32;font-weight:700;font-size:11px">LOCKED</span>':'<span style="color:#ed6c02;font-size:11px">Pending</span>')+'</td>';
     rows+='<td class="rag-right" style="'+attCol+'">'+attCount+' / 8'+attBreakdown+'</td>';
     rows+='<td style="padding-right:18px;'+mentCol+'">'+hoursCellHtml(hs)+'</td>';
     rows+='<td class="rag-right" style="'+coachCol+'">'+coachHrs+' / 12</td>';
     rows+='<td class="c-plan-td">'+planCellHtml(org)+'</td>';
     rows+='<td class="c-built-td">'+builtCellHtml(org)+'</td>';
-    rows+='<td class="rag-right"><div class="prog-bar-wrap"><div class="prog-bar-bg"><div class="prog-bar-fill '+barCls+'" style="width:'+barW+'%"></div></div><span class="'+progCls+'">'+progStr+'</span></div></td>';
-    rows+='<td>'+ragBadge(prog);
+    rows+='<td class="c-rag-td"><div class="prog-bar-wrap" style="margin-bottom:6px"><div class="prog-bar-bg"><div class="prog-bar-fill '+barCls+'" style="width:'+barW+'%"></div></div><span class="'+progCls+'">'+progStr+'</span></div>'+ragBadge(prog);
     if(cycleRag){
       var ragSwatch='<span class="rag-pill '+cycleRagCls+'" style="margin-top:6px;display:inline-flex;font-size:10px;padding:2px 7px" title="'+esc(cycleCode)+' RAG: '+esc(cycleRag)+(cycleRationale?' — '+esc(cycleRationale):'')+'">'+esc(cycleCode||'')+' '+esc(cycleRag)+'</span>';
       rows+='<div style="margin-top:4px">'+ragSwatch+'</div>';
@@ -1394,7 +1387,6 @@ function renderRagReport(){
       }
     }
     rows+='</td>';
-    rows+='<td class="c-next-td" style="font-size:12px;color:var(--ts)">'+esc(nxt||'-')+'</td>';
     rows+='</tr>';
   });
   var avgProg=progCount?Math.round(totalProg/progCount):null;
@@ -1407,7 +1399,7 @@ function renderRagReport(){
     if(o.attendance)o.attendance.forEach(function(a){if(a.attended)totalAtt++;});
   });
   rows+='<tr class="rag-summary-row">';
-  rows+='<td colspan="4"><strong>Programme Totals ('+orgs.length+' orgs)</strong></td>';
+  rows+='<td colspan="2"><strong>Programme Totals ('+orgs.length+' orgs)</strong></td>';
   rows+='<td class="rag-right"><strong>'+totalAtt+' / '+(orgs.length*8)+'</strong></td>';
   var totMent=Math.round((totBase+totNigel+totExtra)*100)/100, mentTarget=orgs.length*MENTORING_BASE;
   rows+='<td style="padding-right:18px"><div class="hb-top" style="color:var(--navy)">'+_h(totAll)+' hrs</div><table class="hb">'
@@ -1426,9 +1418,7 @@ function renderRagReport(){
     _builtItems(o).forEach(function(it){itemCount++;if(it.url)toolCount++;});});
   rows+='<td class="c-plan-td"><strong>'+planDone+' of '+planOrgs+'</strong><div style="color:var(--ts)">plans drafted or issued</div></td>';
   rows+='<td class="c-built-td"><strong>'+itemCount+' outputs</strong> for the enterprises, including <strong>'+toolCount+' live tools</strong></td>';
-  rows+='<td class="rag-right"><strong>'+(avgProg!==null?(avgProg>0?'+':'')+avgProg+'%':'-')+'</strong></td>';
-  rows+='<td>'+ragBadge(avgProg)+'</td>';
-  rows+='<td class="c-next-td" style="font-size:12px;color:var(--ts)">All figures cumulative across cohort</td>';
+  rows+='<td class="c-rag-td"><strong>'+(avgProg!==null?(avgProg>0?'+':'')+avgProg+'% avg':'-')+'</strong> '+ragBadge(avgProg)+'</td>';
   rows+='</tr>';
   tbody.innerHTML=rows;
   document.getElementById('ragCountGreen').textContent=counts.green;
