@@ -1366,11 +1366,13 @@ function renderRagReport(){
   rows+='<tr class="rag-summary-row">';
   rows+='<td colspan="4"><strong>Programme Totals ('+orgs.length+' orgs)</strong></td>';
   rows+='<td class="rag-right"><strong>'+totalAtt+' / '+(orgs.length*8)+'</strong></td>';
+  var totMent=Math.round((totBase+totNigel+totExtra)*100)/100, mentTarget=orgs.length*MENTORING_BASE;
   rows+='<td style="padding-right:18px"><div class="hb-top" style="color:var(--navy)">'+_h(totAll)+' hrs</div><table class="hb">'
-    +'<tr><td class="hb-l">Baseline</td><td class="hb-v">'+_h(totBase)+' / '+(orgs.length*MENTORING_BASE)+'</td></tr>'
-    +'<tr><td class="hb-l">Nigel\'s</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
+    +'<tr><td class="hb-l" style="font-weight:700;color:'+(totMent>=mentTarget?'#2e7d32':'#ed6c02')+'">Mentoring</td><td class="hb-v" style="font-weight:700;color:'+(totMent>=mentTarget?'#2e7d32':'#ed6c02')+'">'+_h(totMent)+' / '+mentTarget+'</td></tr>'
+    +'<tr><td class="hb-l">&nbsp;&middot; baseline</td><td class="hb-v">'+_h(totBase)+'</td></tr>'
+    +'<tr><td class="hb-l">&nbsp;&middot; Nigel\'s</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
+    +(totExtra>0?'<tr><td class="hb-l">&nbsp;&middot; over / extra</td><td class="hb-v">'+_h(totExtra)+'</td></tr>':'')
     +'<tr><td class="hb-l">Flexi ('+totFlexiOrgs+' agreed)</td><td class="hb-v">'+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</td></tr>'
-    +(totExtra>0?'<tr><td class="hb-l" style="color:#b23c17;font-weight:700">Over / extra</td><td class="hb-v" style="color:#b23c17;font-weight:700">'+_h(totExtra)+'</td></tr>':'')
     +'</table></td>';
   rows+='<td class="rag-right"><strong>'+parseFloat(totalCoachHrs.toFixed(1))+' / '+(orgs.length*12)+'</strong></td>';
   rows+='<td></td>';
@@ -1410,7 +1412,7 @@ function renderRagReport(){
     }
     attEl.innerHTML=attHtml;
   }
-  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">baseline '+_h(totBase)+' / '+(orgs.length*35)+' &middot; Nigel\'s '+_h(totNigel)+' &middot; flexi '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' &middot; over '+_h(totExtra)+'</div>';
+  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">mentoring '+_h(totBase+totNigel+totExtra)+' / '+(orgs.length*35)+' &middot; flexi '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</div>';
   if(coachEl)coachEl.textContent=parseFloat(ragTotCoach.toFixed(1))+' / '+(orgs.length*12);
   document.getElementById('ragLastUpdated').textContent='Last updated: '+new Date().toLocaleString('en-IE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
