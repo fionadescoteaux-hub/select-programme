@@ -926,7 +926,10 @@ function hoursCellHtml(hs){
   var l='<div>'+_h(hs.ment)+' / '+MENTORING_BASE+'</div>';
   if(hs.exited){l+='<div class="hrs-sub">Exited: '+_h(hs.released)+' reallocated</div>';return l;}
   if(hs.nigel>0)l+='<div class="hrs-sub">incl. '+_h(hs.nigel)+" Nigel's hrs</div>";
-  if(hs.extra>0)l+='<div class="hrs-sub"'+(hs.flexiAgreed?' style="font-weight:700;color:#b23c17"':'')+'>incl. '+_h(hs.extra)+(hs.flexiAgreed?' over and above flexi':' over 35')+'</div>';
+  if(hs.extra>0){
+    if(hs.flexiAgreed)l+='<div class="hrs-sub" style="color:#b23c17">incl. '+_h(hs.extra)+' hrs</div><div class="hrs-sub" style="color:#b23c17;margin-top:0">over and above flexi</div>';
+    else l+='<div class="hrs-sub">incl. '+_h(hs.extra)+' over 35</div>';
+  }
   if(hs.flexiAgreed&&hs.flexi>0){
     var col=hs.flexiLeft<=0?'#2e7d32':hs.flexiLeft<=2?'#ed6c02':'var(--ts)';
     l+='<div class="hrs-sub" style="color:'+col+'">Flexi '+_h(hs.flexi)+' / '+FLEXI_POOL+'</div>';
@@ -1305,7 +1308,7 @@ function renderRagReport(){
     rows+='<td class="rag-right" style="font-weight:600;color:var(--navy)">'+(blScore?blScore+'/5':'-')+'</td>';
     rows+='<td style="text-align:center">'+(org.baselineLocked?'<span style="color:#2e7d32;font-weight:700;font-size:11px">LOCKED</span>':'<span style="color:#ed6c02;font-size:11px">Pending</span>')+'</td>';
     rows+='<td class="rag-right" style="'+attCol+'">'+attCount+' / 8'+attBreakdown+'</td>';
-    rows+='<td class="rag-right" style="'+mentCol+'">'+hoursCellHtml(hs)+'</td>';
+    rows+='<td class="rag-right" style="min-width:140px;padding-right:20px;'+mentCol+'">'+hoursCellHtml(hs)+'</td>';
     rows+='<td class="rag-right" style="'+coachCol+'">'+coachHrs+' / 12</td>';
     rows+='<td class="rag-right" style="font-weight:600">'+(blTrad?sym+blTrad.toLocaleString():'-')+'</td>';
     rows+='<td class="rag-right" style="'+growthCol+'">'+(tradGrowth!==null?(tradGrowth>=0?'+':'')+tradGrowth+'%':'-')+'</td>';
