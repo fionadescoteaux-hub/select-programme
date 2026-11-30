@@ -926,7 +926,7 @@ function hoursCellHtml(hs){
   var l='<div>'+_h(hs.ment)+' / '+MENTORING_BASE+'</div>';
   if(hs.exited){l+='<div class="hrs-sub">Exited: '+_h(hs.released)+' reallocated</div>';return l;}
   if(hs.nigel>0)l+='<div class="hrs-sub">incl. '+_h(hs.nigel)+" Nigel's hrs</div>";
-  if(hs.extra>0)l+='<div class="hrs-sub">incl. '+_h(hs.extra)+' over 35</div>';
+  if(hs.extra>0)l+='<div class="hrs-sub"'+(hs.flexiAgreed?' style="font-weight:700;color:#b23c17"':'')+'>incl. '+_h(hs.extra)+(hs.flexiAgreed?' over and above flexi':' over 35')+'</div>';
   if(hs.flexiAgreed&&hs.flexi>0){
     var col=hs.flexiLeft<=0?'#2e7d32':hs.flexiLeft<=2?'#ed6c02':'var(--ts)';
     l+='<div class="hrs-sub" style="color:'+col+'">Flexi '+_h(hs.flexi)+' / '+FLEXI_POOL+'</div>';
@@ -960,7 +960,7 @@ function cycleSplitHtml(c){
   if(sp.base>0)p.push(_h(sp.base)+' mentoring baseline');
   if(sp.nigel>0)p.push(_h(sp.nigel)+" Nigel's reallocated (ITI approved "+NIGEL_APPROVED+')');
   if(sp.flexi>0)p.push(_h(sp.flexi)+' flexi (ITI approved '+sp.flexiDate+')');
-  if(sp.extra>0)p.push(_h(sp.extra)+' additional mentoring over 35');
+  if(sp.extra>0)p.push(_h(sp.extra)+(sp.flexiDate?' over and above flexi (additional mentoring)':' additional mentoring over 35'));
   return '<div style="grid-column:1/-1;font-size:11px;color:var(--ts)"><span style="color:var(--tt)">Funded from:</span> '+p.join(' &middot; ')+' &middot; <b>running total '+_h(sp.run)+'</b></div>';
 }
 
@@ -972,7 +972,7 @@ function consultStatsHtml(org,completed){
   }else{
     h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.mentLeft)+'</div><div class="cs-lbl">Mentoring Remaining</div></div>';
     if(hs.nigel>0)h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.nigel)+'</div><div class="cs-lbl">Incl. Nigel\'s Hrs</div></div>';
-    if(hs.extra>0)h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.extra)+'</div><div class="cs-lbl">Incl. Over 35</div></div>';
+    if(hs.extra>0)h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.extra)+'</div><div class="cs-lbl">'+(hs.flexiAgreed?'Over and Above Flexi':'Incl. Over 35')+'</div></div>';
     if(hs.flexiAgreed)h+='<div class="coaching-stat coaching-stat-flex"><div class="cs-val">'+_h(hs.flexi)+' / '+FLEXI_POOL+'</div><div class="cs-lbl">Flexi Used ('+_h(hs.flexiLeft)+' left)</div></div>';
   }
   h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.total)+'</div><div class="cs-lbl">Total Hours</div></div>';
