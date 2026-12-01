@@ -970,17 +970,19 @@ function hoursCellHtml(hs){
   var extraLbl=hs.flexiAgreed?(_extraLabel(hs)==='over and above flexi'?'Over flexi':'Extra mentoring'):'Over 35';
   if(hs.showBy&&hs.byHrs>0){
     // Enterprise where Fiona's hours are kept separate: show whose hours are whose.
-    if(hs.flexiAgreed)h+=row('Flexi'+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(hs.flexi)+' / '+FLEXI_POOL,hs.flexiLeft<=0?'color:#2e7d32':'');
+    // 1 Dec 2026, Steven Egan (ITI): flexi and over-flexi shown as one figure in each enterprise's cell.
     var otherExtra=Math.round((hs.extra-hs.byExtra)*100)/100;
-    if(otherExtra>0)h+=row(extraLbl+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(otherExtra),red);
+    if(hs.flexiAgreed)h+=row('Flexi'+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(hs.flexi+otherExtra),'color:#2e7d32;font-weight:700');
+    else if(otherExtra>0)h+=row(extraLbl,_h(otherExtra),red);
     h+=row(hs.showBy+"'s hrs",_h(hs.byHrs),'color:var(--navy);font-weight:700');
     // Fiona's hours shown as one figure; Nigel's reallocated hours noted as included in it.
     if(hs.nigel>0)h+=row("&nbsp;&middot; incl. Nigel's*",_h(hs.nigel));
     return h+'</table>';
   }
   if(hs.nigel>0)h+=row("Nigel's*",_h(hs.nigel));
-  if(hs.flexiAgreed)h+=row('Flexi',_h(hs.flexi)+' / '+FLEXI_POOL,hs.flexiLeft<=0?'color:#2e7d32':(hs.flexiLeft<=2&&hs.flexi>0?'color:#ed6c02':''));
-  if(hs.extra>0)h+=row(extraLbl,_h(hs.extra),red);
+  // 1 Dec 2026, Steven Egan (ITI): flexi and over-flexi shown as one figure in each enterprise's cell.
+  if(hs.flexiAgreed)h+=row('Flexi',_h(hs.flexi+hs.extra),hs.flexi+hs.extra>0?'color:#2e7d32;font-weight:700':'');
+  else if(hs.extra>0)h+=row(extraLbl,_h(hs.extra),red);
   return h+'</table>';
 }
 
