@@ -923,9 +923,7 @@ function _allocateHours(org,each){
   var key=_hrsKey(org);
   var nigelLeft=+_hrsRule(NIGEL_REALLOCATED,key)||0, nigelBy=_hrsRule(NIGEL_ONLY_BY,key);
   var flexiDate='',flexiLeft=0;
-  // 1 Dec 2026: Steven Egan (ITI) asked for flexi and over-flexi as one number, so flexi
-  // takes every hour beyond 35 + Nigel's (no 9-hour cap in the split).
-  FLEXI_AGREED.forEach(function(k){if(key.indexOf(k)>-1){flexiLeft=Infinity;flexiDate=FLEXI_APPROVED[k]||'';}});
+  FLEXI_AGREED.forEach(function(k){if(key.indexOf(k)>-1){flexiLeft=FLEXI_POOL;flexiDate=FLEXI_APPROVED[k]||'';}});
   var flexiNotBy=_hrsRule(FLEXI_NOT_BY,key), run=0;
   (org.consulting||[]).forEach(function(c){
     if(!c||c.notApplicable)return;
@@ -950,7 +948,7 @@ function hoursSplit(org){
   var ment=r2(total-flexi);   // mentoring = 35 + Nigel's + any extra
   return {total:total,ment:ment,mentLeft:Math.max(0,r2(MENTORING_BASE-ment)),
     nigel:nigel,extra:extra,flexi:flexi,flexiAgreed:flexiAgreed,
-    flexiLeft:flexiAgreed?Math.max(0,r2(FLEXI_POOL-flexi)):0,
+    flexiLeft:flexiAgreed?r2(FLEXI_POOL-flexi):0,
     showBy:showBy,byHrs:r2(byHrs),byExtra:r2(byExtra),flexiBy:_hrsRule(FLEXI_BY_LABEL,key),
     exited:exited,released:exited?r2(MENTORING_BASE-total):0};
 }
@@ -972,7 +970,7 @@ function hoursCellHtml(hs){
   var extraLbl=hs.flexiAgreed?(_extraLabel(hs)==='over and above flexi'?'Over flexi':'Extra mentoring'):'Over 35';
   if(hs.showBy&&hs.byHrs>0){
     // Enterprise where Fiona's hours are kept separate: show whose hours are whose.
-    if(hs.flexiAgreed)h+=row('Flexi'+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(hs.flexi),'color:#2e7d32;font-weight:700');
+    if(hs.flexiAgreed)h+=row('Flexi'+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(hs.flexi)+' / '+FLEXI_POOL,hs.flexiLeft<=0?'color:#2e7d32':'');
     var otherExtra=Math.round((hs.extra-hs.byExtra)*100)/100;
     if(otherExtra>0)h+=row(extraLbl+(hs.flexiBy?' ('+hs.flexiBy+')':''),_h(otherExtra),red);
     h+=row(hs.showBy+"'s hrs",_h(hs.byHrs),'color:var(--navy);font-weight:700');
@@ -981,7 +979,7 @@ function hoursCellHtml(hs){
     return h+'</table>';
   }
   if(hs.nigel>0)h+=row("Nigel's*",_h(hs.nigel));
-  if(hs.flexiAgreed)h+=row('Flexi',_h(hs.flexi),hs.flexi>0?'color:#2e7d32;font-weight:700':'');
+  if(hs.flexiAgreed)h+=row('Flexi',_h(hs.flexi)+' / '+FLEXI_POOL,hs.flexiLeft<=0?'color:#2e7d32':(hs.flexiLeft<=2&&hs.flexi>0?'color:#ed6c02':''));
   if(hs.extra>0)h+=row(extraLbl,_h(hs.extra),red);
   return h+'</table>';
 }
@@ -1011,7 +1009,7 @@ function consultStatsHtml(org,completed){
     h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.mentLeft)+'</div><div class="cs-lbl">Mentoring Remaining</div></div>';
     if(hs.nigel>0)h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.nigel)+'</div><div class="cs-lbl">Incl. Nigel\'s Hrs</div></div>';
     if(hs.extra>0)h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.extra)+'</div><div class="cs-lbl">'+(hs.flexiAgreed?(_extraLabel(hs)==='over and above flexi'?'Over and Above Flexi':'Additional Mentoring'):'Incl. Over 35')+'</div></div>';
-    if(hs.flexiAgreed)h+='<div class="coaching-stat coaching-stat-flex"><div class="cs-val">'+_h(hs.flexi)+'</div><div class="cs-lbl">Flexi Hours</div></div>';
+    if(hs.flexiAgreed)h+='<div class="coaching-stat coaching-stat-flex"><div class="cs-val">'+_h(hs.flexi)+' / '+FLEXI_POOL+'</div><div class="cs-lbl">Flexi Used ('+_h(hs.flexiLeft)+' left)</div></div>';
   }
   h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.total)+'</div><div class="cs-lbl">Total Hours</div></div>';
   h+='<div class="coaching-stat"><div class="cs-val">'+completed+' / 8</div><div class="cs-lbl">Cycles Completed</div></div>';
@@ -1408,8 +1406,8 @@ function renderRagReport(){
     +'<tr><td class="hb-l" style="font-weight:700;color:'+(totMent>=mentTarget?'#2e7d32':'#ed6c02')+'">Mentoring</td><td class="hb-v" style="font-weight:700;color:'+(totMent>=mentTarget?'#2e7d32':'#ed6c02')+'">'+_h(totMent)+' / '+mentTarget+'</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; baseline</td><td class="hb-v">'+_h(totBase)+'</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; Nigel\'s*</td><td class="hb-v">'+_h(totNigel)+'</td></tr>'
-    +(totExtra>0?'<tr><td class="hb-l">&nbsp;&middot; additional</td><td class="hb-v">'+_h(totExtra)+'</td></tr>':'')
-    +'<tr><td class="hb-l" style="font-weight:700">Flexi mentoring</td><td class="hb-v" style="font-weight:700">'+_h(totFlexi)+'</td></tr>'
+    +(totExtra>0?'<tr><td class="hb-l">&nbsp;&middot; over / extra</td><td class="hb-v">'+_h(totExtra)+'</td></tr>':'')
+    +'<tr><td class="hb-l" style="font-weight:700">Flexi mentoring</td><td class="hb-v" style="font-weight:700">'+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+'</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; '+totFlexiOrgs+' enterprises</td><td class="hb-v"></td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; incredABLE</td><td class="hb-v">9 coaching</td></tr>'
     +'<tr><td class="hb-l">&nbsp;&middot; YouthLink</td><td class="hb-v">none yet</td></tr>'
@@ -1452,9 +1450,9 @@ function renderRagReport(){
     }
     attEl.innerHTML=attHtml;
   }
-  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">mentoring '+_h(totBase+totNigel+totExtra)+' / '+(orgs.length*35)+' &middot; flexi mentoring '+_h(totFlexi)+' ('+totFlexiOrgs+' enterprises; incredABLE\'s 9 used on coaching; YouthLink not requested)</div>';
+  if(mentEl)mentEl.innerHTML=_h(ragTotMent)+' hrs<div style="font-size:10px;font-weight:600;color:var(--ts);margin-top:4px;text-transform:none;letter-spacing:0">mentoring '+_h(totBase+totNigel+totExtra)+' / '+(orgs.length*35)+' &middot; flexi mentoring '+_h(totFlexi)+' / '+(totFlexiOrgs*FLEXI_POOL)+' ('+totFlexiOrgs+' enterprises; incredABLE\'s 9 used on coaching; YouthLink not requested)</div>';
   if(hrsNote){var mentDone=Math.round((totBase+totNigel+totExtra)*100)/100,mentTgt=orgs.length*MENTORING_BASE;
-    hrsNote.innerHTML='<div style="font-size:13px;color:var(--navy);margin-bottom:4px"><b>Delivered so far: '+_h(ragTotMent)+' hours of one-to-one support.</b> Mentoring '+_h(mentDone)+' hours against the '+mentTgt+' contracted ('+Math.round(mentDone/mentTgt*100)+'%), plus '+_h(totFlexi)+' flexi mentoring hours across '+totFlexiOrgs+' enterprises.</div>'+hrsNote.innerHTML;}
+    hrsNote.innerHTML='<div style="font-size:13px;color:var(--navy);margin-bottom:4px"><b>Delivered so far: '+_h(ragTotMent)+' hours of one-to-one support.</b> Mentoring '+_h(mentDone)+' hours against the '+mentTgt+' contracted ('+Math.round(mentDone/mentTgt*100)+'%), plus '+_h(totFlexi)+' flexi mentoring hours. '+_h(totExtra)+' hours were given over and above each enterprise\'s allocation.</div>'+hrsNote.innerHTML;}
   if(coachEl)coachEl.textContent=parseFloat(ragTotCoach.toFixed(1))+' / '+(orgs.length*12);
   document.getElementById('ragLastUpdated').textContent='Last updated: '+new Date().toLocaleString('en-IE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
@@ -4514,7 +4512,7 @@ var totalHours=0;var completed=0;
 org.coaching.forEach(function(c){totalHours+=parseFloat(c.hours)||0;if(c.completed)completed++;});
 var html='<div class="coaching-stat"><div class="cs-val">'+totalHours.toFixed(1)+'</div><div class="cs-lbl">Hours Used</div></div>';
 html+='<div class="coaching-stat"><div class="cs-val">'+(12-totalHours).toFixed(1)+'</div><div class="cs-lbl">Hours Remaining (of 12)</div></div>';
-html+=(function(){var hs=hoursSplit(org);if(!hs.flexiAgreed)return '';return '<div class="coaching-stat coaching-stat-flex"><div class="cs-val">'+_h(hs.flexi)+'</div><div class="cs-lbl">Flexi Hours</div></div>';})();
+html+=(function(){var hs=hoursSplit(org);if(!hs.flexiAgreed)return '';return '<div class="coaching-stat coaching-stat-flex"><div class="cs-val">'+_h(hs.flexiLeft)+'</div><div class="cs-lbl">Flexi Left (of 9, after mentoring)</div></div>';})();
 html+='<div class="coaching-stat"><div class="cs-val">'+completed+' / 5</div><div class="cs-lbl">Cycles Completed</div></div>';
 document.getElementById('coachingSummary').innerHTML=html;
 
