@@ -3,39 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SELECT — Endline Assessment (December 2026)</title>
+<title>SELECT — Endline Assessment: Looking to 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
-// === ENDLINE: Load baseline answers and show alongside questions ===
-(function loadBaselineComparison(){
-  try {
-    var bl = localStorage.getItem('select_baseline');
-    if(!bl) return;
-    var data = JSON.parse(bl);
-    var answers = data.answers || {};
-    // For each question that has a baseline answer, insert a comparison box
-    Object.keys(answers).forEach(function(key){
-      var val = answers[key];
-      if(!val || val === '') return;
-      // Find the input element for this question
-      var el = document.querySelector('[data-qid="'+key+'"]');
-      if(!el) {
-        // Try finding by name attribute
-        el = document.querySelector('[name="'+key+'"]');
-      }
-      if(!el) return;
-      // Create baseline comparison box
-      var box = document.createElement('div');
-      box.className = 'baseline-compare';
-      box.innerHTML = '<div class="bc-label">Your baseline answer (April 2026)</div><div class="bc-val">' + 
-        (typeof val === 'object' ? JSON.stringify(val, null, 2) : String(val).replace(/</g,'&lt;')) + '</div>';
-      // Insert before the input's parent
-      var parent = el.closest('.q-field') || el.closest('.q-block') || el.parentNode;
-      if(parent) parent.insertBefore(box, parent.firstChild);
-    });
-  } catch(e) { console.log('No baseline data found for comparison'); }
-})();
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{
 --bg:#faf9f7;--bg2:#f0efeb;--bg3:#e4e3de;--card:#ffffff;
@@ -171,6 +141,9 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 .submit-success p{color:var(--ts2);margin-bottom:16px}
 
 /* Endline-specific styles */
+.now-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.now-label{font-size:12px;font-weight:600;color:var(--teal)}
+.now-group .radio-item{padding:4px 12px;font-size:12px}
 .baseline-compare{background:var(--bg2);border-left:3px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:8px 12px;margin:0 0 10px;font-size:12px;color:var(--ts)}
 .baseline-compare .bc-label{font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
 .baseline-compare .bc-val{color:var(--ts);white-space:pre-wrap;line-height:1.5}
@@ -184,7 +157,7 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 
 <div class="header">
 <h1>Endline Assessment</h1>
-<p>SELECT · Built to Scale · InterTradeIreland · 2026</p>
+<p>SELECT · Built to Scale · InterTradeIreland · Endline, December 2026</p>
 </div>
 
 <div class="progress-wrap"
@@ -193,19 +166,19 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 <div class="progress-text"><span id="ptext">Welcome</span><span><b id="ppct">0%</b></span></div>
 </div>
 
-<div class="endline-banner"><b>Endline reassessment</b> — Same 18 questions as your April baseline. Your original answers appear in grey boxes for reference. Answer based on where things stand now.</div>
+<div class="endline-banner"><b>Endline: looking to 2027</b> — The same nine areas as your April baseline, asked about 2027, the year most of your new trading begins. For most questions, tell us too whether it is already in place today.</div>
 
 <div class="domain-nav" id="dnav"></div>
 
 <!-- WELCOME -->
 <div class="page active" id="page-welcome">
 <div class="welcome">
-<h2>Your Commercial Baseline</h2>
-<p>An updated picture of where your organisation operates commercially now, after the SELECT programme — so that SELECT support can be targeted precisely where it will make the most difference.</p>
-<p>This is not a test. Your answers feed directly into each programme module.</p>
+<h2>Your commercial year ahead: 2027</h2>
+<p>SELECT has built the foundations: your costs, prices, plan and tools. This endline asks how you will use them in 2027, when most of the new trading begins, so that your plan has clear targets and we can check progress with you in a year's time.</p>
+<p>This is not a test. Answer as plainly as you can, and put a figure or a date on things wherever possible. Where we ask whether something is already in place, a quick tick is enough.</p>
 <div class="stats">
 <div class="stat"><div class="stat-num">9</div><div class="stat-label">Domains</div></div>
-<div class="stat"><div class="stat-num">18</div><div class="stat-label">Questions</div></div>
+<div class="stat"><div class="stat-num">21</div><div class="stat-label">Questions</div></div>
 <div class="stat"><div class="stat-num">30–40</div><div class="stat-label">Minutes</div></div>
 </div>
 <p style="font-size:13px;color:var(--tt)">You can save your progress and come back at any time.</p>
@@ -231,7 +204,7 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 <p style="color:var(--ts);margin-bottom:20px;font-size:14px">All your responses are shown below. Click any domain header to collapse or expand. Go back to edit if needed.</p>
 <div id="review-content"></div>
 <div class="consent-box" id="consentBox">
-<label><input type="checkbox" id="consent-check"> I consent to my responses being shared with the SELECT assessment team (Fiona Descoteaux and Dr Clodagh O'Reilly) for the purpose of scoring my commercial baseline and tailoring programme support. My data will be handled in accordance with GDPR and will not be shared with other programme participants without my permission.</label>
+<label><input type="checkbox" id="consent-check"> I consent to my responses being shared with the SELECT assessment team (Fiona Descoteaux and Dr Clodagh O'Reilly) for the purpose of scoring my endline, evaluating the programme and following up on my 2027 targets. My data will be handled in accordance with GDPR and will not be shared with other programme participants without my permission.</label>
 </div>
 <div class="btn-row">
 <button class="btn btn-secondary" onclick="goTo(8)">&larr; Back to Domain 9</button>
@@ -250,7 +223,7 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 <div class="page" id="page-success">
 <div class="submit-success">
 <h2>Assessment submitted</h2>
-<p>Your responses have been sent to Fiona and Clodagh. They will review them ahead of your validation meeting.</p>
+<p>Your responses have been sent to Fiona and Clodagh. They will use them to complete your endline and to set the 2027 targets we will check with you in December 2027.</p>
 <p style="font-size:14px;color:var(--ts)">You can also download a PDF copy for your records.</p>
 <button class="btn btn-save" onclick="downloadPDF()" style="margin-top:12px">Download PDF copy</button>
 <p style="margin-top:24px;font-size:13px;color:var(--tt)">Questions? Contact Fiona (087 194 7757) or Clodagh (086 776 6212)</p>
@@ -261,57 +234,60 @@ input:focus{outline:none;border-color:var(--teal);background:#fff}
 var FORMSPREE = 'https://formspree.io/f/xyknvdgk';
 
 var domains = [
-{id:1,name:'Business Model & Revenue Mix',tier:'Foundation',feed:'M1 (June) and M2 (July) — opportunity sizing and revenue model design',
+{id:1,name:'Business Model & Revenue Mix',tier:'Foundation',feed:'2027 income targets',
 questions:[
-{id:'1.1',text:'Estimate % of income from: Trading/sales, Contracts, Grants/donations, Other. Which source, if lost tomorrow, would cause the greatest risk?',type:'combo',
-subparts:[{id:'1.1a',label:'Income split',type:'pct',options:['Trading/sales','Contracts','Grants/donations','Other']},{id:'1.1b',label:'Greatest risk if lost:',type:'textarea'}]},
-{id:'1.2',text:'Which income streams are recurring and predictable? Which are one-off or uncertain?',type:'textarea'}
+{id:'1.1',text:'What will your income mix look like in 2027? Estimate the % from each source, and say which source, if lost, would cause the greatest risk in 2027.',type:'combo',
+subparts:[{id:'1.1a',label:'Expected income split in 2027',type:'pct',options:['Trading/sales','Contracts','Grants/donations','Other']},{id:'1.1b',label:'Greatest risk if lost in 2027:',type:'textarea'}]},
+{id:'1.2',text:'Which 2027 income streams will be recurring and predictable, and which one-off or uncertain? What new traded income starts in 2027, and roughly how much?',type:'textarea'}
 ]},
-{id:2,name:'Products & Unit Economics',tier:'Foundation',feed:'M2 (July) and M4 (September) — scale/fix/stop decisions and pricing model',
+{id:2,name:'Products & Unit Economics',tier:'Foundation',feed:'2027 products and prices',
 questions:[
-{id:'2.1',text:'List your active products/services and how prices are set.',type:'combo',
-subparts:[{id:'2.1a',label:'Products/services:',type:'textarea'},{id:'2.1b',label:'Pricing method:',type:'check',options:['Cost-based','Market-based','Subsidised','Other']}]},
-{id:'2.2',text:'Which offerings make money, break even, or lose money? (Estimates are fine.)',type:'textarea'}
+{id:'2.1',text:'Which products or services will you sell in 2027, and how will each be priced?',type:'combo',now:true,
+subparts:[{id:'2.1a',label:'Products/services in 2027:',type:'textarea'},{id:'2.1b',label:'Pricing method:',type:'check',options:['Cost-based','Market-based','Subsidised','Other']}]},
+{id:'2.2',text:'At the prices you plan to charge in 2027, which offerings will make money, break even or lose money? Which prices will change, and when?',type:'textarea',now:true}
 ]},
-{id:3,name:'Financial Management & Cash',tier:'Foundation',feed:'M4 (September) and M7 (December) — financial model and investment readiness',
+{id:3,name:'Financial Management & Cash',tier:'Foundation',feed:'2027 financial control',
 questions:[
-{id:'3.1',text:'What financial tools do you use? Do you track cashflow? Approximate months of runway?',type:'combo',
-subparts:[{id:'3.1a',label:'Tools in use:',type:'check',options:['Annual accounts','Management accounts','Budgets','Forecasts']},{id:'3.1b',label:'Track cashflow?',type:'radio',options:['Yes','No']},{id:'3.1c',label:'Months of runway:',type:'short'}]},
-{id:'3.2',text:'How confident are you in your current financial forecasts?',type:'radio',options:['Low','Medium','High']}
+{id:'3.1',text:'What financial tools will you run in 2027? Will you track cash flow every month? How many months of runway do you expect to have at the end of 2027?',type:'combo',now:true,
+subparts:[{id:'3.1a',label:'Tools in use in 2027:',type:'check',options:['Annual accounts','Management accounts','Budgets','Forecasts']},{id:'3.1b',label:'Track cash flow monthly in 2027?',type:'radio',options:['Yes','No']},{id:'3.1c',label:'Months of runway at the end of 2027:',type:'short'}]},
+{id:'3.2',text:'How confident are you in your financial forecast for 2027?',type:'radio',options:['Low','Medium','High']}
 ]},
-{id:4,name:'Commercial Strategy & Market Focus',tier:'Engine',feed:'M1 (June) and M3 (August) — commercial direction and market validation',
+{id:4,name:'Commercial Strategy & Market Focus',tier:'Engine',feed:'2027 targets and first actions',
 questions:[
-{id:'4.1',text:'What does commercial success look like in 12 months and 2–3 years?',type:'textarea'},
-{id:'4.2',text:'Who pays for your product or service? What is your strongest evidence of demand?',type:'combo',
-subparts:[{id:'4.2a',label:'Who pays:',type:'textarea'},{id:'4.2b',label:'Evidence of demand:',type:'check',options:['Paying customers','Pilots','Contracts','Pipeline']}]}
+{id:'4.1',text:'What does commercial success look like by December 2027, and by 2029? Put a figure on it wherever you can, such as traded income or number of customers.',type:'textarea'},
+{id:'4.2',text:'Who will pay for your products or services in 2027? What evidence of demand do you already have?',type:'combo',now:true,
+subparts:[{id:'4.2a',label:'Who will pay in 2027:',type:'textarea'},{id:'4.2b',label:'Evidence of demand you have now:',type:'check',options:['Paying customers','Pilots','Contracts','Pipeline']}]},
+{id:'4.3',text:'What are the first three actions in your plan for January to March 2027, and who owns each one?',type:'textarea'}
 ]},
-{id:5,name:'Go-To-Market & Sales',tier:'Engine',feed:'M3 (August) and M6 (November) — sales engine and systemisation',
+{id:5,name:'Go-To-Market & Sales',tier:'Engine',feed:'2027 sales engine',
 questions:[
-{id:'5.1',text:'How do customers find, engage with, and buy from you? Who leads sales — founder-led, shared, or systemised? Is there a documented process someone else could follow?',type:'textarea'},
-{id:'5.2',text:'What digital channels are you using? What % of revenue comes from repeat customers?',type:'combo',
-subparts:[{id:'5.2a',label:'Digital channels:',type:'check',options:['Website','Social media','Email marketing','E-commerce','CRM','None']},{id:'5.2b',label:'% from repeat customers:',type:'short'}]}
+{id:'5.1',text:'How will customers find, engage with and buy from you in 2027? Who will lead sales, and will the process be written down so someone else could follow it?',type:'textarea',now:true},
+{id:'5.2',text:'Which digital channels will you use in 2027? What % of 2027 revenue do you expect from repeat customers?',type:'combo',now:true,
+subparts:[{id:'5.2a',label:'Digital channels in 2027:',type:'check',options:['Website','Social media','Email marketing','E-commerce','CRM','None']},{id:'5.2b',label:'Expected % from repeat customers in 2027:',type:'short'}]}
 ]},
-{id:6,name:'Operations & Delivery Capacity',tier:'Engine',feed:'M5 (October) and M6 (November) — operational change and scaling',
+{id:6,name:'Operations & Delivery Capacity',tier:'Engine',feed:'2027 delivery capacity',
 questions:[
-{id:'6.1',text:'What currently limits your ability to deliver more?',type:'check',options:['People','Cash','Systems','Space','Compliance','Other']},
-{id:'6.2',text:'If you stepped away for 3 months, what would stop? Who else can sell, deliver, and make commercial decisions?',type:'textarea'}
+{id:'6.1',text:'What is most likely to limit your ability to deliver more in 2027?',type:'check',options:['People','Cash','Systems','Space','Compliance','Other']},
+{id:'6.2',text:'By the end of 2027, if you stepped away for 3 months, what would stop? Who will be able to sell, deliver and make commercial decisions?',type:'textarea',now:true}
 ]},
-{id:7,name:'Cross-Border Readiness',tier:'Engine',feed:'M3 (August) and M7 (December) — cross-border channels and compliance',
+{id:7,name:'Cross-Border Readiness',tier:'Engine',feed:'2027 cross-border trade',
 questions:[
-{id:'7.1',text:'Do you sell or deliver across the border (NI ↔ ROI)? Describe current activity, opportunity, and any partnerships or pilots explored.',type:'textarea'},
-{id:'7.2',text:'What barriers exist to cross-border trade?',type:'check',options:['Regulatory','Logistics','Market knowledge','Pricing','None identified']}
+{id:'7.1',text:'What cross-border (NI \u2194 ROI) trade do you plan for 2027? Name the customer or partner, what you will sell, and when you expect the first or next sale.',type:'textarea',now:true},
+{id:'7.2',text:'What barriers do you still need to clear for cross-border trade in 2027?',type:'check',options:['Regulatory','Logistics','Market knowledge','Pricing','None identified']}
 ]},
-{id:8,name:'Leadership & Execution Capacity',tier:'Enabler',feed:'M1 (June), M5 (October) and M7 (December) — commercial ownership, delegation, succession',
+{id:8,name:'Leadership & Execution Capacity',tier:'Enabler',feed:'2027 leadership',
 questions:[
-{id:'8.1',text:'Where do you spend most of your time? Where should you be spending more?',type:'combo',
-subparts:[{id:'8.1a',label:'Current time:',type:'check',options:['Delivery','Sales','Strategy','Administration','Fundraising','Other']},{id:'8.1b',label:'Should spend more on:',type:'short'}]},
-{id:'8.2',text:'Can you evidence the social impact your trading funds? Do you have data that buyers, funders or investors would accept?',type:'textarea'}
+{id:'8.1',text:'Where will you spend most of your time in 2027? What will you stop doing or hand over?',type:'combo',now:true,
+subparts:[{id:'8.1a',label:'Where your time will go in 2027:',type:'check',options:['Delivery','Sales','Strategy','Administration','Fundraising','Other']},{id:'8.1b',label:'What you will stop or hand over:',type:'short'}]},
+{id:'8.2',text:'What evidence of the social impact your trading funds will you have in 2027 that buyers, funders or investors would accept?',type:'textarea',now:true},
+{id:'8.3',text:'How confident do you feel leading the commercial side of your organisation into 2027? (1 = not at all, 5 = fully confident)',type:'radio',options:['1','2','3','4','5']}
 ]},
-{id:9,name:'Organisational Readiness',tier:'Enabler',feed:'M5 (October), M6 (November) and M7 (December) — governance, systems, investment readiness',
+{id:9,name:'Organisational Readiness',tier:'Enabler',feed:'2027 governance and support',
 questions:[
-{id:'9.1',text:'Governance structure? How often is commercial performance reviewed? Who approves major commercial decisions?',type:'combo',
-subparts:[{id:'9.1a',label:'Structure:',type:'radio',options:['Full board','Advisory group','No formal governance']},{id:'9.1b',label:'Review frequency and decision-making:',type:'textarea'}]},
-{id:'9.2',text:'What are your top 2–3 commercial risks? Any regulatory or procurement requirements that could block growth?',type:'textarea'}
+{id:'9.1',text:'How will your board oversee commercial performance in 2027? How often will it review it, and when will it adopt your SELECT plan?',type:'combo',now:true,
+subparts:[{id:'9.1a',label:'Structure:',type:'radio',options:['Full board','Advisory group','No formal governance']},{id:'9.1b',label:'Review frequency, and the date the board will adopt your plan:',type:'textarea'}]},
+{id:'9.2',text:'What are your top 2\u20133 commercial risks for 2027, and what will you do about each?',type:'textarea'},
+{id:'9.3',text:'Which outside support will you use in 2027? Tick any you plan to approach.',type:'check',options:['InterTradeIreland trade supports','Invest NI or Enterprise Ireland','Local Enterprise Office or council','Social finance or a lender','None planned','Other']}
 ]}
 ];
 
@@ -371,29 +347,37 @@ function renderDomainPages(){
 
 /* Contextual placeholder hints per question */
 var PLACEHOLDERS={
-'1.1b':'e.g. "If we lost our HSE contract, we would lose 40% of income overnight"',
-'1.2':'e.g. "Monthly subscriptions (recurring), annual grant (predictable but not guaranteed), event income (seasonal/one-off)"',
+'1.1b':'e.g. "If the HSE contract is not renewed in 2027, we lose 40% of income"',
 '2.1a':'e.g. "Training programmes, consultancy, retail sales, room hire..."',
-'2.2':'e.g. "Training makes money (~30% margin), retail breaks even, room hire loses money after overheads"',
 '3.1c':'e.g. "6 months" or "unclear"',
-'4.1':'e.g. "In 12 months: 3 new B2B clients. In 2-3 years: cross-border service established, grant dependency below 30%"',
+'4.1':'e.g. "By December 2027: £60,000 traded income and 3 new B2B clients. By 2029: cross-border service established, grant dependency below 30%"',
+'4.3':'e.g. "1) Issue new price list to all customers by 31 January (me). 2) Register on the council supplier list (operations lead). 3) Two Northern Ireland partner meetings by March (me)"',
+'1.2':'e.g. "Recurring: monthly subscriptions and the council contract. One-off: event income. New in 2027: training sold to schools, about €15,000"',
+'2.2':'e.g. "Training will make about 30% margin at the new price from February; room hire stays below cost and we will stop it in June"',
+'7.1':'e.g. "First sale to a Belfast housing association in spring 2027, through the partner we met in November"',
+'9.1b':'e.g. "Board reviews the commercial dashboard quarterly; plan goes to the board on 28 January 2027"',
+'9.2':'e.g. "1) Contract renewal in June: start the tender in March. 2) Sales still sit with me: train the operations lead by April"',
 '4.2a':'e.g. "Local authorities, SMEs via direct sales, individual consumers online"',
 '5.1':'e.g. "All sales are founder-led. No documented process. Customers find us through word of mouth and our website"',
 '5.2b':'e.g. "60%" or "unknown"',
 '6.2':'e.g. "Everything would stop. I am the only person who sells, delivers, and manages client relationships"',
-'7.1':'e.g. "We have one client in NI via a personal connection but no systematic cross-border activity"',
 '8.1b':'e.g. "Strategy and sales development"',
-'8.2':'e.g. "We have case studies but no aggregated data. Funders accept our annual report but investors would want more"',
-'9.1b':'e.g. "Board meets quarterly. CEO makes all commercial decisions day-to-day. Board approves anything over €10k"',
-'9.2':'e.g. "1) Over-reliance on one contract. 2) No succession plan. 3) Procurement requirements we can\'t yet meet"'
+'8.2':'e.g. "We have case studies but no aggregated data. Funders accept our annual report but investors would want more"'
 };
 
 function renderQuestion(q, domId){
   var h='<div class="q-block">';
   h+='<div class="q-label"><span class="q-num">'+q.id+'</span><span class="q-text">'+q.text+'</span></div>';
+  if(q.now){
+    h+='<div class="now-row"><span class="now-label">Already in place today?</span><div class="radio-group now-group" id="q-'+q.id+'n">';
+    ['Yes','Partly','Not yet'].forEach(function(o){
+      h+='<div class="radio-item" onclick="selectRadio(\''+q.id+'n\',\''+o+'\',this)">'+o+'</div>';
+    });
+    h+='</div></div>';
+  }
   if(q.type==='textarea'){
     var ph=PLACEHOLDERS[q.id]||'Type your answer here...';
-    h+='<textarea id="q-'+q.id+'" onchange="saveAnswer(\''+q.id+'\',this.value)" placeholder="'+ph+'"></textarea>';
+    h+='<textarea id="q-'+q.id+'" onchange="saveAnswer(\''+q.id+'\',this.value)" placeholder="'+ph.replace(/"/g,'&quot;')+'"></textarea>';
   } else if(q.type==='radio'){
     h+='<div class="radio-group" id="q-'+q.id+'">';
     q.options.forEach(function(o){
@@ -411,10 +395,10 @@ function renderQuestion(q, domId){
       h+='<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:600;color:var(--ts);margin-bottom:4px">'+sp.label+'</div>';
       if(sp.type==='textarea'){
         var ph=PLACEHOLDERS[sp.id]||'Type your answer...';
-        h+='<textarea id="q-'+sp.id+'" onchange="saveAnswer(\''+sp.id+'\',this.value)" placeholder="'+ph+'" style="min-height:70px"></textarea>';
+        h+='<textarea id="q-'+sp.id+'" onchange="saveAnswer(\''+sp.id+'\',this.value)" placeholder="'+ph.replace(/"/g,'&quot;')+'" style="min-height:70px"></textarea>';
       } else if(sp.type==='short'){
         var ph=PLACEHOLDERS[sp.id]||'...';
-        h+='<input type="text" id="q-'+sp.id+'" onchange="saveAnswer(\''+sp.id+'\',this.value)" placeholder="'+ph+'">';
+        h+='<input type="text" id="q-'+sp.id+'" onchange="saveAnswer(\''+sp.id+'\',this.value)" placeholder="'+ph.replace(/"/g,'&quot;')+'">';
       } else if(sp.type==='radio'){
         h+='<div class="radio-group" id="q-'+sp.id+'">';
         sp.options.forEach(function(o){
@@ -523,6 +507,10 @@ function collectAnswers(){
 function restoreAnswers(di){
   var d=domains[di];
   d.questions.forEach(function(q){
+    if(q.now&&answers[q.id+'n']){
+      var nitems=document.querySelectorAll('#q-'+q.id.replace(/\./g,'\\.')+'n .radio-item');
+      nitems.forEach(function(r){r.classList.toggle('selected',r.textContent===answers[q.id+'n'])});
+    }
     if(q.type==='textarea'||q.type==='short'){
       var el=document.getElementById('q-'+q.id);
       if(el&&answers[q.id]) el.value=answers[q.id];
@@ -643,6 +631,7 @@ function renderReview(){
     h+='<div class="review-domain-hdr"><span>'+d.id+'. '+d.name+'</span>'+statusIcon+'</div>';
     h+='<div class="review-domain-body">';
     d.questions.forEach(function(q){
+      if(q.now){h+='<div class="review-q"><div class="review-q-label">'+q.id+' already in place today?</div>'+(answers[q.id+'n']?'<div class="review-q-answer">'+answers[q.id+'n']+'</div>':'<div class="review-q-empty">Not answered</div>')+'</div>';}
       if(q.type==='combo'){
         q.subparts.forEach(function(sp){
           h+='<div class="review-q"><div class="review-q-label">'+sp.label+'</div>';
@@ -690,6 +679,8 @@ function submitForm(){
     body+='DOMAIN '+d.id+': '+d.name.toUpperCase()+' ('+d.tier+')\n';
     body+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
     d.questions.forEach(function(q){
+      var nowLine=q.now?'Already in place today: '+(answers[q.id+'n']||'[Not answered]')+'\n':'';
+      if(q.type==='combo') body+=q.id+': '+q.text+'\n'+nowLine;
       if(q.type==='combo'){
         q.subparts.forEach(function(sp){
           body+=sp.label+'\n';
@@ -702,7 +693,7 @@ function submitForm(){
           body+='\n';
         });
       } else {
-        body+=q.id+': '+q.text+'\n';
+        body+=q.id+': '+q.text+'\n'+nowLine;
         var v=answers[q.id];
         if(v){
           if(Array.isArray(v)) body+=v.join(', ')+'\n';
@@ -724,7 +715,8 @@ function submitForm(){
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({
-      _subject:'SELECT Baseline: '+org+' ('+ceo+')',
+      _subject:'SELECT Endline 2027: '+org+' ('+ceo+')',
+      form:'endline-2027',
       organisation:org,
       ceo:ceo,
       submitted:new Date().toISOString(),
@@ -757,7 +749,7 @@ function downloadPDF(){
   var pw=170;
 
   doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(15,43,76);
-  doc.text('SELECT — Commercial Baseline Assessment',lm,y);y+=10;
+  doc.text('SELECT — Endline: Looking to 2027',lm,y);y+=10;
   doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(90,90,85);
   doc.text('Organisation: '+org+'    CEO: '+ceo+'    Date: '+new Date().toLocaleDateString(),lm,y);y+=12;
   doc.setDrawColor(10,107,90);doc.setLineWidth(0.5);doc.line(lm,y,190,y);y+=10;
@@ -768,6 +760,11 @@ function downloadPDF(){
     doc.text(d.id+'. '+d.name+' ('+d.tier+')',lm,y);y+=8;
 
     d.questions.forEach(function(q){
+      if(q.now){
+        if(y>270){doc.addPage();y=20}
+        doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(10,107,90);
+        doc.text(q.id+' already in place today: '+(answers[q.id+'n']||'[Not answered]'),lm,y);y+=6;
+      }
       if(q.type==='combo'){
         q.subparts.forEach(function(sp){
           if(y>270){doc.addPage();y=20}
@@ -800,40 +797,12 @@ function downloadPDF(){
     y+=6;
   });
 
-  doc.save('SELECT_Baseline_'+org.replace(/[^a-zA-Z0-9]/g,'_')+'.pdf');
+  doc.save('SELECT_Endline_2027_'+org.replace(/[^a-zA-Z0-9]/g,'_')+'.pdf');
 }
 
 init();
 
-// === ENDLINE: Load baseline answers and show alongside questions ===
-(function loadBaselineComparison(){
-  try {
-    var bl = localStorage.getItem('select_baseline');
-    if(!bl) return;
-    var data = JSON.parse(bl);
-    var answers = data.answers || {};
-    // For each question that has a baseline answer, insert a comparison box
-    Object.keys(answers).forEach(function(key){
-      var val = answers[key];
-      if(!val || val === '') return;
-      // Find the input element for this question
-      var el = document.querySelector('[data-qid="'+key+'"]');
-      if(!el) {
-        // Try finding by name attribute
-        el = document.querySelector('[name="'+key+'"]');
-      }
-      if(!el) return;
-      // Create baseline comparison box
-      var box = document.createElement('div');
-      box.className = 'baseline-compare';
-      box.innerHTML = '<div class="bc-label">Your baseline answer (April 2026)</div><div class="bc-val">' + 
-        (typeof val === 'object' ? JSON.stringify(val, null, 2) : String(val).replace(/</g,'&lt;')) + '</div>';
-      // Insert before the input's parent
-      var parent = el.closest('.q-field') || el.closest('.q-block') || el.parentNode;
-      if(parent) parent.insertBefore(box, parent.firstChild);
-    });
-  } catch(e) { console.log('No baseline data found for comparison'); }
-})();
+
 </script>
 </body>
 </html>
