@@ -75,6 +75,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 .org-card .org-status{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:3px 8px;border-radius:3px;margin-right:6px}
 .os-active{background:var(--teal-light);color:var(--teal)}
 .os-pending{background:var(--gold-light);color:var(--gold)}
+.os-complete{background:#2e7d32;color:#fff}
+.os-paused{background:#e8edf3;color:#0f2b4c}
 .os-stabilise{background:var(--coral-light);color:var(--coral)}
 .os-strengthen{background:var(--gold-light);color:var(--gold)}
 .os-scale{background:var(--teal-light);color:var(--teal)}
@@ -2338,6 +2340,11 @@ html+='<div class="org-card" onclick="openTracker(\''+o.code+'\')">';
 html+='<h3>'+esc(o.name)+'</h3>';
 html+='<div class="org-ceo">'+esc(o.ceo)+' · '+esc(o.kpi.jurisdiction||'')+'</div>';
 html+='<span class="org-status os-'+status+'">'+statusLabel+'</span>'+intBadge;
+var _cyc=(o.consulting||[]).filter(function(c){return c&&/^OR\d/.test(c.code||'');});
+var _paused=(o.code||'').indexOf('incredable')>-1;
+var _done=_cyc.length>=8&&_cyc.every(function(c){return c.completed||c.notApplicable;});
+if(_paused)html+='<span class="org-status os-paused">Mentoring paused &middot; coaching continued</span>';
+else if(_done)html+='<span class="org-status os-complete">\u2713 Programme complete</span>';
 if(o.kpi.sector)html+='<div class="org-meta-row">'+esc(o.kpi.sector)+'</div>';
 html+='<div style="margin-top:8px;padding:8px 10px;background:var(--bg2);border-radius:var(--r);font-size:11px;color:var(--tt);word-break:break-all"><b>CEO link:</b> '+esc(ceoLink)+'</div>';
 if(isAssessor)html+='<div style="font-size:11px;color:var(--tt);margin-top:4px"><b>CEO password:</b> '+esc(o.password)+'</div>';
