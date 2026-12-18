@@ -195,6 +195,9 @@ body{font-family:var(--sans);background:var(--bg);color:var(--tp);line-height:1.
 .nt-consult{background:var(--teal-light);color:var(--teal)}
 .nt-form{background:var(--gold-light);color:var(--gold)}
 .coaching-stat-flex{background:var(--teal-light);border:1px solid rgba(0,140,130,0.2);border-radius:var(--r);padding:12px 16px}
+.coaching-stat.coaching-stat-total{background:#0f2b4c;border-color:#1a3d6b;min-width:150px;box-shadow:0 2px 8px rgba(15,40,70,0.18)}
+.coaching-stat-total .cs-val{color:#fff;font-size:30px}
+.coaching-stat-total .cs-lbl{color:#fff;opacity:0.9;font-weight:600}
 .coaching-stat-flex .cs-val{color:var(--teal)}
 .coaching-stat-flex .cs-lbl{color:var(--teal);opacity:0.8}
 .nt-coach{background:var(--coral-light);color:var(--coral)}
@@ -1013,7 +1016,7 @@ function consultStatsHtml(org,completed){
     if(hs.extra>0)h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.extra)+'</div><div class="cs-lbl">'+(hs.flexiAgreed?(_extraLabel(hs)==='over and above flexi'?'Over and Above Flexi':'Additional Mentoring'):'Incl. Over 35')+'</div></div>';
     if(hs.flexiAgreed)h+='<div class="coaching-stat coaching-stat-flex"><div class="cs-val">'+_h(hs.flexi)+' / '+FLEXI_POOL+'</div><div class="cs-lbl">Flexi Used ('+_h(hs.flexiLeft)+' left)</div></div>';
   }
-  h+='<div class="coaching-stat"><div class="cs-val">'+_h(hs.total)+'</div><div class="cs-lbl">Total Hours</div></div>';
+  h+='<div class="coaching-stat coaching-stat-total"><div class="cs-val">'+_h(hs.total)+'</div><div class="cs-lbl">Total Hours</div></div>';
   h+='<div class="coaching-stat"><div class="cs-val">'+completed+' / 8</div><div class="cs-lbl">Cycles Completed</div></div>';
   return h;
 }
@@ -3751,7 +3754,7 @@ function _renderSmartCard(s,i,localOrd){
     out+='<div class="target-cell"><label>Target</label><textarea data-smart-target="'+i+'" rows="3">'+esc(s.target||'')+'</textarea></div>';
     out+='<div><label>Timeline</label><textarea data-smart-timeline="'+i+'" rows="2">'+esc(s.timeline||'')+'</textarea></div>';
     out+='<div><label>Linked Domain</label><input data-smart-domain="'+i+'" value="'+esc(s.domain||'')+'"></div>';
-    out+='<div><label>Status</label><select data-smart-status="'+i+'"><option value="Not Started"'+(s.status==='Not Started'?' selected':'')+'>Not Started</option><option value="In Progress"'+(s.status==='In Progress'?' selected':'')+'>In Progress</option><option value="Achieved"'+(s.status==='Achieved'?' selected':'')+'>Achieved</option><option value="At Risk"'+(s.status==='At Risk'?' selected':'')+'>At Risk</option></select></div>';
+    out+='<div><label>Status</label><select data-smart-status="'+i+'"><option value="Not Started"'+(s.status==='Not Started'?' selected':'')+'>Not Started</option><option value="In Progress"'+(s.status==='In Progress'?' selected':'')+'>In Progress</option><option value="Achieved"'+(s.status==='Achieved'?' selected':'')+'>Achieved</option><option value="At Risk"'+(s.status==='At Risk'?' selected':'')+'>At Risk</option><option value="Paused (no time for mentoring)"'+(s.status==='Paused (no time for mentoring)'?' selected':'')+'>Paused (no time for mentoring)</option></select></div>';
     out+='</div>';
   }else{
     out+='<div style="font-size:14px;color:var(--ts2);margin-top:4px;line-height:1.5;white-space:pre-wrap">'+(s.objective||'--')+'</div>';
